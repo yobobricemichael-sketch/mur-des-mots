@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Mur des Mots</title>
+<meta name="description" content="Un mur de mots par MrProverbe : semez un mot d’encouragement, anonyme ou signé, et lisez ceux des autres.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--o:#FF7A00;--b:#1CABE2;--k:#000;--p:#141414;--t:#f4f4f4;--m:#a9a9a9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--k);color:var(--t);font:400 1.05rem/1.6 Figtree,system-ui,sans-serif}
+h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;line-height:1.05}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.hero{position:relative;min-height:78vh;display:grid;align-items:center;padding:3rem 1.25rem 9rem;overflow:hidden;
+ background:url(images/hero.jpg) center/cover,linear-gradient(180deg,var(--b) 0%,#7fd0f0 38%,var(--o) 100%)}
+.hero svg{position:absolute;inset:auto 0 0 0;width:100%;height:auto;display:block}
+.hero .in{position:relative;max-width:46rem;margin:0 auto;width:100%}
+.hero h1{font-size:clamp(2.6rem,9vw,5.5rem);font-weight:800;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.hero p{font-size:1.2rem;max-width:32rem;color:#fff;margin:1rem 0 1.6rem;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.prov{margin:0 0 1.8rem;max-width:38rem;padding-left:1rem;border-left:4px solid #fff;font:800 clamp(1.05rem,2.6vw,1.3rem)/1.35 "Bricolage Grotesque",system-ui,sans-serif;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.prov cite{display:block;margin-top:.4rem;font:600 .95rem Figtree,sans-serif;font-style:normal}
+.prov button{margin-top:.7rem;border-color:#fff;color:#fff}.prov button:hover{background:#fff;color:#000}
+.btn{font:600 1rem Figtree,sans-serif;border:0;border-radius:2rem;padding:.8rem 1.6rem;cursor:pointer;background:var(--k);color:#fff}
+.btn:hover{background:var(--o);color:var(--k)}
+.btn.o{background:var(--o);color:var(--k)}.btn.o:hover{background:#fff}
+.btn.s{padding:.35rem .9rem;font-size:.9rem;background:transparent;border:1.5px solid var(--b);color:var(--b)}
+.btn.s:hover{background:var(--b);color:var(--k)}
+.btn.d{border-color:#ff5252;color:#ff5252}.btn.d:hover{background:#ff5252;color:#000}
+main{max-width:64rem;margin:0 auto;padding:0 1.25rem 4rem}
+form.new{background:var(--p);border:2px solid var(--o);border-radius:1.2rem;padding:1.5rem;margin:-5.5rem 0 3rem;position:relative}
+form.new h2{font-size:1.8rem;margin-bottom:1rem}
+label{display:block;font-weight:600;margin:.8rem 0 .3rem}
+input[type=text],textarea{width:100%;background:#000;color:var(--t);border:1.5px solid #333;border-radius:.7rem;padding:.7rem .9rem;font:inherit}
+textarea{min-height:7rem;resize:vertical}
+.row{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:1rem}
+.chk{display:flex;gap:.5rem;align-items:center;font-weight:400;margin:0}
+small,.meta{color:var(--m);font-size:.9rem}
+#msg{min-height:1.4rem;margin:.6rem 0 0;font-weight:600}
+.err{color:#ff7b7b}.ok{color:var(--b)}
+.list{columns:2 20rem;column-gap:1.2rem}
+.card{break-inside:avoid;background:var(--p);border-radius:1rem;padding:1.2rem 1.3rem;margin:0 0 1.2rem;border-top:6px solid var(--o)}
+.card:nth-child(3n+2){border-top-color:var(--b)}
+.card:nth-child(3n){border-top-color:#fff}
+.card .text{white-space:pre-wrap;overflow-wrap:anywhere;font-size:1.1rem;margin:.2rem 0 .7rem}
+.author{font-weight:600;color:var(--o)}.author.anon{color:var(--b)}
+.replies{margin:.8rem 0 0;padding:0 0 0 .9rem;border-left:3px solid var(--b)}
+.reply{margin:.6rem 0}.reply .text{margin:0;font-size:1rem}
+.rf{margin-top:.8rem;display:grid;gap:.5rem}
+.rf textarea{min-height:4.5rem}
+.empty{text-align:center;color:var(--m);padding:3rem 0}
+footer{text-align:center;color:var(--m);padding:2rem 1rem;border-top:1px solid #222}
+footer button{background:none;border:0;color:var(--m);text-decoration:underline;cursor:pointer;font:inherit}
+.bar{background:var(--o);color:#000;text-align:center;font-weight:600;padding:.4rem}
+@media(prefers-reduced-motion:no-preference){.plane{animation:fly 9s ease-in-out infinite alternate}}
+@keyframes fly{to{transform:translate(40px,-18px) rotate(-4deg)}}
+</style>
+</head>
+<body>
+<div class="bar" id="bar" hidden>Mode administrateur actif : vous pouvez supprimer des mots.</div>
+<header class="hero">
+ <div class="in">
+  <h1>Le Mur des Mots</h1>
+  <p>Un mot bien dit peut relever un cœur fatigué. Semez le vôtre ici, avec votre nom ou sans.</p>
+  <blockquote class="prov"><span id="pt">« Le mot que tu sèmes aujourd’hui fleurira dans le cœur de quelqu’un demain. »</span><cite id="pc">MrProverbe</cite><button class="btn s" id="pn" type="button">Un autre proverbe</button></blockquote>
+  <button class="btn" onclick="document.getElementById('text').focus()">Semer un mot</button>
+ </div>
+ <svg viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true">
+  <circle cx="930" cy="80" r="70" fill="#FFB347" opacity=".9"/>
+  <g class="plane"><path d="M160 70l120-40-40 90-25-35z" fill="#fff"/><path d="M215 85l25 35 40-90z" fill="#1CABE2"/></g>
+  <g class="plane" style="animation-delay:-3s"><path d="M560 40l70-22-22 52-15-20z" fill="#fff" opacity=".9"/></g>
+  <path d="M0 170C200 110 380 200 600 150S1000 90 1200 160V260H0z" fill="#1CABE2" opacity=".55"/>
+  <path d="M0 210C240 160 420 240 650 195S1020 150 1200 205V260H0z" fill="#FF7A00"/>
+  <path d="M0 240C300 205 520 260 760 230S1060 215 1200 240V260H0z" fill="#000"/>
+ </svg>
+</header>
+<main>
+ <form class="new" id="form">
+  <h2>Semez un mot</h2>
+  <label for="text">Votre mot</label>
+  <textarea id="text" maxlength="600" required placeholder="Un encouragement, une pensée, un merci…"></textarea>
+  <label for="name">Votre nom <small>(facultatif — laissez vide pour rester anonyme)</small></label>
+  <input type="text" id="name" maxlength="40" autocomplete="off">
+  <div class="row">
+   <label class="chk"><input type="checkbox" id="allow" checked> Autoriser les autres à me répondre</label>
+   <button class="btn o" type="submit">Publier mon mot</button>
+  </div>
+  <p id="msg" role="status"></p>
+ </form>
+ <div class="list" id="list"></div>
+ <p class="empty" id="empty" hidden>Le mur attend sa première graine. Soyez la première personne à y semer un mot.</p>
+</main>
+<footer>
+ <p>Une initiative <strong>MrProverbe</strong> · Des mots qui élèvent.</p>
+ <button id="adm">Espace administrateur</button>
+</footer>
+<script>
+const API="/api/messages";
+let pw=sessionStorage.getItem("pw")||"",isAdmin=false,open=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const when=t=>new Date(t).toLocaleString("fr-FR",{dateStyle:"medium",timeStyle:"short"});
+const who=(n,c="")=>n?`<span class="author ${c}">${esc(n)}</span>`:`<span class="author anon ${c}">Anonyme</span>`;
+const del=id=>isAdmin?` <button class="btn s d" data-del="${id}">Supprimer</button>`:"";
+
+async function api(method,body){
+  const r=await fetch(API,{method,headers:{"content-type":"application/json",...(pw?{"x-admin-password":pw}:{})},body:body?JSON.stringify(body):undefined});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(d.error||"Une erreur est survenue.");
+  return d;
+}
+async function load(force){
+  if(!force&&document.activeElement&&$("list").contains(document.activeElement))return;
+  try{
+    const d=await api("GET");
+    isAdmin=d.admin;if(pw&&!isAdmin){pw="";sessionStorage.removeItem("pw")}
+    $("bar").hidden=!isAdmin;$("adm").textContent=isAdmin?"Quitter le mode administrateur":"Espace administrateur";
+    render(d.messages);
+  }catch(e){}
+}
+function render(ms){
+  $("empty").hidden=ms.length>0;
+  $("list").innerHTML=ms.map(m=>`
+  <article class="card" id="m${m.id}">
+   <div>${who(m.name)} <span class="meta">· ${when(m.createdAt)}</span>${del(m.id)}</div>
+   <p class="text">${esc(m.text)}</p>
+   ${m.replies.length?`<div class="replies">${m.replies.map(r=>`<div class="reply"><div>${who(r.name)} <span class="meta">· ${when(r.createdAt)}</span>${del(r.id)}</div><p class="text">${esc(r.text)}</p></div>`).join("")}</div>`:""}
+   ${m.allowReplies?`<button class="btn s" data-reply="${m.id}">Répondre</button>`:`<small>Les réponses sont désactivées.</small>`}
+   <div class="rf" id="rf${m.id}" hidden>
+    <textarea maxlength="600" placeholder="Votre réponse"></textarea>
+    <input type="text" maxlength="40" placeholder="Votre nom (facultatif)">
+    <div><button class="btn o" data-send="${m.id}">Envoyer</button></div>
+   </div>
+  </article>`).join("");
+  if(open&&$("rf"+open))$("rf"+open).hidden=false;
+}
+$("form").addEventListener("submit",async e=>{
+  e.preventDefault();const m=$("msg");m.className="";m.textContent="Publication…";
+  try{
+    await api("POST",{text:$("text").value,name:$("name").value,allowReplies:$("allow").checked});
+    $("text").value="";m.className="ok";m.textContent="Merci, votre mot est semé.";load(true);
+  }catch(err){m.className="err";m.textContent=err.message}
+});
+$("list").addEventListener("click",async e=>{
+  const t=e.target;
+  if(t.dataset.reply){open=t.dataset.reply;$("rf"+open).hidden=false;$("rf"+open).querySelector("textarea").focus()}
+  if(t.dataset.send){
+    const f=$("rf"+t.dataset.send),ta=f.querySelector("textarea"),nm=f.querySelector("input");
+    try{await api("POST",{parentId:t.dataset.send,text:ta.value,name:nm.value});open=null;load(true)}
+    catch(err){alert(err.message)}
+  }
+  if(t.dataset.del&&confirm("Supprimer définitivement ce mot ?")){
+    try{await api("DELETE",{id:t.dataset.del});load(true)}catch(err){alert(err.message)}
+  }
+});
+$("adm").addEventListener("click",()=>{
+  if(isAdmin){pw="";sessionStorage.removeItem("pw");load(true);return}
+  const p=prompt("Mot de passe administrateur");
+  if(p){pw=p;sessionStorage.setItem("pw",p);load(true)}
+});
+const PROV=[
+ ["les relations humaines","Certaines personnes ne regrettent pas de t’avoir perdu, elles regrettent simplement de ne plus avoir accès à ce que tu leur apportais."],
+ ["l’amour","L’amour ne devrait jamais devenir une dette que l’on rembourse avec son corps, son argent ou sa dignité."],
+ ["la loyauté","La loyauté de certaines personnes ne dépend pas de ce qu’elles ressentent pour toi, mais de ce qu’elles peuvent encore obtenir de toi."],
+ ["le silence","Se taire n’est pas toujours accepter. Parfois, c’est simplement refuser de gaspiller ses dernières forces à expliquer une vérité que l’autre a choisi d’ignorer."],
+ ["la maturité","Grandir, c’est comprendre que toutes les batailles ne méritent pas notre victoire et que certaines défaites nous évitent de perdre notre humanité."],
+ ["la reconnaissance","Ne confonds jamais ceux qui applaudissent tes réussites avec ceux qui auraient accepté de marcher avec toi lorsque ton seul patrimoine était ton courage."],
+ ["la méchanceté","Certaines personnes ne cherchent pas à éteindre ta lumière parce qu’elle leur fait du mal, mais parce qu’elle leur rappelle leur propre obscurité."],
+ ["le sacrifice","À force de vouloir être le refuge de tout le monde, on finit parfois par devenir un étranger dans sa propre maison."],
+ ["la responsabilité","On ne devient pas innocent simplement parce qu’on n’a pas voulu faire du mal. Nos intentions expliquent parfois nos actes, mais elles n’effacent jamais leurs conséquences."],
+ ["la résilience","Il y a des blessures qui ne nous rendent pas plus forts ; elles nous apprennent simplement à ne plus offrir notre vulnérabilité à ceux qui ont fait de notre confiance une arme."],
+ ["le don","Le plus grand danger n’est pas de donner beaucoup à la mauvaise personne, mais de finir par croire que donner peu est devenu une preuve de sagesse."]
+];
+let last=-1;
+function proverbe(){
+  let i;do{i=Math.floor(Math.random()*PROV.length)}while(i===last&&PROV.length>1);
+  last=i;$("pt").textContent="« "+PROV[i][1]+" »";$("pc").textContent="#MrProverbe · sur "+PROV[i][0];
+}
+$("pn").addEventListener("click",proverbe);proverbe();
+load(true);setInterval(load,30000);
+</script>
+</body>
+</html>
