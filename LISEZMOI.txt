@@ -1,0 +1,3 @@
+Le Mur des Mots - voir les étapes dans la conversation.
+Photo de fond optionnelle : placez-la dans public/images/hero.jpg (paysage, 1600 px de large minimum).
+Variable Netlify obligatoire : ADMIN_PASSWORD
